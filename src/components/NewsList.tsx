@@ -51,16 +51,51 @@ export const NewsList = () => {
     );
   }
 
+  const [featured, ...rest] = state.articles;
+
   return (
-    <ul
-      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      aria-label="News articles list"
-    >
-      {state.articles.map((article) => (
-        <li key={article.id}>
-          <NewsCard article={article} />
+    <>
+      {/* Mobile: single column, all cards same size */}
+      <ul
+        className="flex flex-col gap-8 md:hidden"
+        aria-label="News articles list"
+      >
+        {state.articles.map((article) => (
+          <li key={article.id}>
+            <NewsCard article={article} variant="default" />
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop: featured + grid (3 cols) */}
+      <ul
+        className="hidden md:block"
+        aria-label="News articles list"
+      >
+        <li className="mb-8">
+          <NewsCard article={featured} variant="featured" />
         </li>
-      ))}
-    </ul>
+        {rest.length > 0 && (
+          <li className="space-y-8">
+            <ul className="grid grid-cols-3 gap-6 lg:gap-8">
+              {rest.slice(0, 3).map((article) => (
+                <li key={article.id}>
+                  <NewsCard article={article} variant="default" />
+                </li>
+              ))}
+            </ul>
+            {rest.length > 3 && (
+              <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+                {rest.slice(3, 7).map((article) => (
+                  <li key={article.id}>
+                    <NewsCard article={article} variant="default" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        )}
+      </ul>
+    </>
   );
 };
